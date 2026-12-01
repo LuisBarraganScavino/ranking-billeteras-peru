@@ -53,7 +53,6 @@ from zoneinfo import ZoneInfo
 import io
 import json
 import os
-import re
 import sys
 import time
 
@@ -115,31 +114,6 @@ def is_empty(value):
     return not value or value.strip().lower() in ("", "s/d", "sd", "n/a")
 
 
-MESES = {"jan": 1, "ene": 1, "feb": 2, "mar": 3, "apr": 4, "abr": 4, "may": 5, "jun": 6,
-         "jul": 7, "aug": 8, "ago": 8, "sep": 9, "set": 9, "oct": 10, "nov": 11, "dec": 12, "dic": 12}
-
-
-def fecha_desde_texto(texto):
-    """Convierte 'Aug 14, 2026' o '14 ago 2026' (texto de la ficha) a AAAA-MM-DD. None si no se reconoce."""
-    if not isinstance(texto, str):
-        return None
-    t = texto.strip().lower()
-    m = re.match(r"^([a-z]{3})\.? (\d{1,2}),? (\d{4})$", t)          # inglés: aug 14, 2026
-    if m:
-        mes, dia, anio = m.group(1), m.group(2), m.group(3)
-    else:
-        m = re.match(r"^(\d{1,2}) (?:de )?([a-z]{3})\.? (\d{4})$", t)  # español: 14 ago 2026
-        if not m:
-            return None
-        dia, mes, anio = m.group(1), m.group(2), m.group(3)
-    num = MESES.get(mes)
-    if not num:
-        return None
-    try:
-        return datetime.date(int(anio), num, int(dia)).isoformat()
-    except ValueError:
-        return None
-
 
 def fetch_android(app_id):
     """Devuelve un dict con los datos de Android para un app_id, o error si falla."""
@@ -154,10 +128,6 @@ def fetch_android(app_id):
                 fecha_actualizacion = datetime.datetime.fromtimestamp(updated_ts, LIMA).date().isoformat()
             except (OverflowError, OSError, TypeError, ValueError):
                 fecha_actualizacion = None
-        if fecha_actualizacion is None:
-            # Con algunas apps (versión «Varies with device») el campo numérico llega vacío;
-            # la fecha visible de la ficha sí viene en lastUpdatedOn.
-            fecha_actualizacion = fecha_desde_texto(data.get("lastUpdatedOn"))
         return {
             "rating": data.get("score"),
             "num_resenas": data.get("ratings"),        # nº total de calificaciones
