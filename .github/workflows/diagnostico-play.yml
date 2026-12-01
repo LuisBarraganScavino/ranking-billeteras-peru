@@ -1,0 +1,43 @@
+name: Diagnóstico Google Play (rating y fecha vacíos)
+
+# Manual: consulta las fichas de Google Play de las apps con rating o fecha de
+# actualización en s/d y guarda lo que devuelve la librería como artefacto.
+# No cambia datos del ranking.
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Archivo datos_AAAA-MM.csv de donde tomar las apps a revisar"
+        required: false
+        default: "datos_2026-11.csv"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DESDE: ${{ inputs.desde }}
+    steps:
+      - name: Descargar este proyecto
+        uses: actions/checkout@v6
+
+      - name: Instalar Python y dependencias
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Consultar las fichas de Google Play
+        run: python diagnostico_play.py --desde "$DESDE"
+
+      - name: Guardar el diagnóstico
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-play
+          path: diagnostico/
+          retention-days: 30
