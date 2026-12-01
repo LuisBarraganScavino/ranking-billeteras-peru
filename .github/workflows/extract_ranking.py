@@ -17,12 +17,13 @@ retirada de la tienda, error de red) se marca "s/d" en esa fila y el proceso con
 con las demás — un solo fallo nunca detiene la corrida completa.
 
 Uso:
-  python extract_ranking.py                  # usa el mes actual (UTC)
+  python extract_ranking.py                  # usa el mes actual (hora de Lima)
   python extract_ranking.py --month 2026-08   # fuerza un mes (pruebas / backfill)
 """
 import argparse
 import csv
 import datetime
+from zoneinfo import ZoneInfo
 import sys
 import time
 
@@ -40,6 +41,14 @@ ANDROID_FIELDS = ["nombre", "institucion", "servicio", "app_id_android",
                    "rating", "num_resenas", "instalaciones", "fecha_extraccion", "error"]
 IOS_FIELDS = ["nombre", "institucion", "servicio", "app_id_ios",
               "rating", "num_resenas", "fecha_extraccion", "error"]
+
+
+# Todas las fechas del proyecto usan la hora de Lima (UTC-5, sin horario de verano), no la del servidor de GitHub (UTC).
+LIMA = ZoneInfo("America/Lima")
+
+
+def hoy_lima():
+    return datetime.datetime.now(LIMA).date()
 
 
 def load_catalog(path=CATALOG_PATH):
@@ -92,7 +101,7 @@ def fetch_ios(app_id):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--month", default=None,
-                         help="Mes a extraer en formato YYYY-MM (default: mes actual, UTC).")
+                         help="Mes a extraer en formato YYYY-MM (default: mes actual, hora de Lima).")
     args = parser.parse_args()
 
     if args.month:
@@ -102,10 +111,10 @@ def main():
             sys.exit(f"--month debe tener formato YYYY-MM, recibido: {args.month}")
         month_str = args.month
     else:
-        month_str = datetime.date.today().strftime("%Y-%m")
+        month_str = hoy_lima().strftime("%Y-%m")
 
     catalog = load_catalog()
-    fecha_extraccion = datetime.date.today().isoformat()
+    fecha_extraccion = hoy_lima().isoformat()
 
     android_rows = []
     ios_rows = []
