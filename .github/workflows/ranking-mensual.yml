@@ -2,9 +2,9 @@ name: Ranking mensual de billeteras
 
 on:
   schedule:
-    # 14:00 UTC = 09:00 hora Perú. Se dispara los días 28 al 31 de cada mes y el
+    # 11:00 UTC = 06:00 hora de Lima. Se dispara los días 28 al 31 de cada mes y el
     # paso "Verificar" deja continuar solo el último día real del mes.
-    - cron: "0 14 28-31 * *"
+    - cron: "0 11 28-31 * *"
   workflow_dispatch:
     inputs:
       month:
