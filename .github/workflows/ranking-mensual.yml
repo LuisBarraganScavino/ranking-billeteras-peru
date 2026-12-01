@@ -16,6 +16,11 @@ on:
         required: false
         default: false
         type: boolean
+      programado:
+        description: "Lo marca el disparo automático: aplica la regla de «último día del mes» como el horario."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -38,9 +43,10 @@ jobs:
           MES_ENTRADA: ${{ github.event.inputs.month }}
           SOBRESCRIBIR: ${{ github.event.inputs.sobrescribir }}
           EVENTO: ${{ github.event_name }}
+          PROGRAMADO: ${{ github.event.inputs.programado }}
         run: |
           set -euo pipefail
-          if [ "$EVENTO" = "schedule" ]; then
+          if [ "$EVENTO" = "schedule" ] || [ "$PROGRAMADO" = "true" ]; then
             if [ "$(TZ=America/Lima date -d 'tomorrow' +%d)" != "01" ]; then
               echo "run=false" >> "$GITHUB_OUTPUT"
               echo "Hoy no es el último día del mes en Lima: no se hace nada."

@@ -2,9 +2,9 @@ name: Captura semanal de billeteras
 
 on:
   schedule:
-    # Todos los lunes a las 14:00 UTC = 09:00 hora de Lima (UTC-5, sin horario de verano).
-    # La carga a la base de datos (FinPodium-Web) corre a las 10:15 hora Perú del mismo lunes.
-    - cron: "0 14 * * 1"
+    # Todos los lunes a las 09:30 UTC = 04:30 hora de Lima (UTC-5, sin horario de verano).
+    # La carga a la base de datos (FinPodium-Web) corre a las 06:00 hora de Lima del mismo lunes.
+    - cron: "30 9 * * 1"
   workflow_dispatch:
     inputs:
       sobrescribir:
