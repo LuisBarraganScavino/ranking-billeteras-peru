@@ -2,15 +2,25 @@ name: Ranking mensual de billeteras
 
 on:
   schedule:
-    # 14:00 UTC = 09:00 hora Perú. Se dispara los días 28 al 31 de cada mes y el
+    # 11:00 UTC = 06:00 hora de Lima. Se dispara los días 28 al 31 de cada mes y el
     # paso "Verificar" deja continuar solo el último día real del mes.
-    - cron: "0 14 28-31 * *"
+    - cron: "0 11 28-31 * *"
   workflow_dispatch:
     inputs:
       month:
         description: "Mes a extraer en formato YYYY-MM. Vacío = mes actual."
         required: false
         default: ""
+      sobrescribir:
+        description: "Marca esta casilla solo para reprocesar un mes que ya tiene archivo. Sin ella, no se toca el archivo existente."
+        required: false
+        default: false
+        type: boolean
+      programado:
+        description: "Lo marca el disparo automático: aplica la regla de «último día del mes» como el horario."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -24,25 +34,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Verificar si hoy es el último día del mes
-        id: gate
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "$(TZ=America/Lima date -d 'tomorrow' +%d)" = "01" ]; then
-              echo "run=true" >> "$GITHUB_OUTPUT"
-              echo "Hoy es el último día del mes en Lima: se ejecuta la extracción."
-            else
-              echo "run=false" >> "$GITHUB_OUTPUT"
-              echo "Hoy no es el último día del mes: no se hace nada."
-            fi
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Ejecución manual: se ejecuta la extracción."
-          fi
-
       - name: Checkout repo
-        if: steps.gate.outputs.run == 'true'
         uses: actions/checkout@v6
+
+      - name: Verificar si toca extraer
+        id: gate
+        env:
+          MES_ENTRADA: ${{ github.event.inputs.month }}
+          SOBRESCRIBIR: ${{ github.event.inputs.sobrescribir }}
+          EVENTO: ${{ github.event_name }}
+          PROGRAMADO: ${{ github.event.inputs.programado }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "schedule" ] || [ "$PROGRAMADO" = "true" ]; then
+            if [ "$(TZ=America/Lima date -d 'tomorrow' +%d)" != "01" ]; then
+              echo "run=false" >> "$GITHUB_OUTPUT"
+              echo "Hoy no es el último día del mes en Lima: no se hace nada."
+              exit 0
+            fi
+          fi
+          mes="${MES_ENTRADA:-$(TZ=America/Lima date +%Y-%m)}"
+          if [ -f "datos_${mes}.csv" ] && [ "$SOBRESCRIBIR" != "true" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Ya existe datos_${mes}.csv. No se vuelve a extraer para no cambiar cifras sin querer. Para reprocesarlo, vuelve a ejecutar con la casilla «sobrescribir» marcada."
+            exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+          echo "Se extraerá el mes $mes."
 
       - name: Set up Python
         if: steps.gate.outputs.run == 'true'

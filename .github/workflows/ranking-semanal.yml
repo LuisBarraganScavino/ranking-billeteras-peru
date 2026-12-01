@@ -2,10 +2,16 @@ name: Captura semanal de billeteras
 
 on:
   schedule:
-    # Todos los lunes a las 14:00 UTC = 09:00 hora Perú (UTC-5).
-    # La carga a la base de datos (FinPodium-Web) corre a las 10:15 hora Perú del mismo lunes.
-    - cron: "0 14 * * 1"
-  workflow_dispatch: {}
+    # Todos los lunes a las 09:30 UTC = 04:30 hora de Lima (UTC-5, sin horario de verano).
+    # La carga a la base de datos (FinPodium-Web) corre a las 06:00 hora de Lima del mismo lunes.
+    - cron: "30 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      sobrescribir:
+        description: "Marca esta casilla solo para volver a capturar un día que ya tiene archivo."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -22,20 +28,37 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v6
 
+      - name: Verificar si ya existe la captura de hoy
+        id: gate
+        env:
+          SOBRESCRIBIR: ${{ github.event.inputs.sobrescribir }}
+        run: |
+          hoy="$(TZ=America/Lima date +%Y-%m-%d)"
+          if [ -f "semanal/datos_${hoy}.csv" ] && [ "$SOBRESCRIBIR" != "true" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Ya existe la captura de ${hoy}. No se vuelve a capturar para no cambiar sus cifras sin querer."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
       - name: Instalar dependencias
+        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Capturar datos de la semana
+        if: steps.gate.outputs.run == 'true'
         run: python extract_ranking.py --semanal
 
       - name: Verificar que se generaron los archivos
+        if: steps.gate.outputs.run == 'true'
         run: |
-          f="semanal/datos_$(date -u +%Y-%m-%d).csv"
+          f="semanal/datos_$(TZ=America/Lima date +%Y-%m-%d).csv"
           test -s "$f" || { echo "::error::No se generó $f"; exit 1; }
           total=$(($(wc -l < "$f") - 1))
           sin_dato=$(grep -c ",s/d," "$f" || true)
@@ -43,12 +66,13 @@ jobs:
           test "$total" -ge 1 || { echo "::error::El archivo no tiene filas"; exit 1; }
 
       - name: Commit y push de la captura semanal
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add semanal/
           git diff --cached --quiet && { echo "Sin cambios que guardar."; exit 0; }
-          git commit -m "Captura semanal billeteras $(date -u +%Y-%m-%d)"
+          git commit -m "Captura semanal billeteras $(TZ=America/Lima date +%Y-%m-%d)"
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
             echo "Reintento $i…"; sleep 10
