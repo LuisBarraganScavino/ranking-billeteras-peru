@@ -2,9 +2,13 @@ name: Captura semanal de billeteras
 
 on:
   schedule:
-    # Todos los lunes a las 14:00 UTC = 09:00 hora Perú (UTC-5).
-    # La carga a la base de datos (FinPodium-Web) corre a las 10:15 hora Perú del mismo lunes.
-    - cron: "0 14 * * 1"
+    # Lunes 14:00 UTC = 09:00 hora Perú (UTC-5). La carga a la base de datos (FinPodium-Web)
+    # corre a las 10:15 hora Perú del mismo lunes.
+    # GitHub puede retrasar u omitir disparos programados (pasó el lunes 30-nov-2026), por eso
+    # hay disparos extra el lunes (12:00 y 18:00 UTC) y un respaldo el martes (14:00 UTC).
+    # El paso "Decidir" evita duplicar la captura si ya existe una de la semana.
+    - cron: "0 12,14,18 * * 1"
+    - cron: "0 14 * * 2"
   workflow_dispatch: {}
 
 permissions:
@@ -22,18 +26,45 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v6
 
+      - name: Decidir si ya hay captura de esta semana
+        id: gate
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          if [ "$EVENTO" != "schedule" ]; then
+            echo "Ejecución manual: se captura siempre."
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Lunes de esta semana en hora Lima (el martes de respaldo retrocede un día)
+          DOW=$(TZ=America/Lima date +%u)
+          LUNES=$(TZ=America/Lima date -d "$((DOW - 1)) days ago" +%F)
+          for f in semanal/datos_*.csv; do
+            n=$(basename "$f" .csv); n=${n#datos_}
+            case "$n" in *_ios) continue;; esac
+            if [[ "$n" > "$LUNES" || "$n" == "$LUNES" ]]; then
+              echo "Ya existe captura de la semana ($f, lunes $LUNES): no se repite."
+              echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          done
+          echo "No hay captura desde el lunes $LUNES: se captura."
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
       - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
       - name: Instalar dependencias
+        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
       - name: Capturar datos de la semana
+        if: steps.gate.outputs.run == 'true'
         run: python extract_ranking.py --semanal
 
       - name: Verificar que se generaron los archivos
+        if: steps.gate.outputs.run == 'true'
         run: |
           f="semanal/datos_$(date -u +%Y-%m-%d).csv"
           test -s "$f" || { echo "::error::No se generó $f"; exit 1; }
@@ -43,6 +74,7 @@ jobs:
           test "$total" -ge 1 || { echo "::error::El archivo no tiene filas"; exit 1; }
 
       - name: Commit y push de la captura semanal
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
