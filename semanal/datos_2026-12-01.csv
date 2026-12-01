@@ -2,13 +2,13 @@ nombre,institucion,servicio,app_id_android,rating,num_resenas,instalaciones,inst
 Alfin Banco,Intercorp,Prepago,com.alfinbanco.appclientes,2.56,288,100.000+,215027,Finanzas,Alfin Banco,2.9.11,True,31 ene 2022,2026-10-16,2026-12-01,,154,11,19,5,94,s/d
 BanBif App,Banco,Banca movil,pe.com.banbif.pnappmobile,4.7233114,4404,100.000+,264213,Finanzas,Banco Interamericano de Finanzas,1.0.21,True,10 oct 2025,2026-10-30,2026-12-01,,95,18,123,527,3635,s/d
 Banca Movil Banca GNB,Banco,Banca movil,com.bm_gnb_pe,3.45,518,100.000+,102129,Finanzas,Banco GNB - Perú,1.8.31,True,28 sept 2018,2026-10-16,2026-12-01,,155,30,25,35,269,s/d
-Banca Móvil BCP,Banco,Banca movil,com.bcp.bank.bcp,4.672748,784755,10.000.000+,32007089,Finanzas,Banco de Crédito del Perú,5.15.2,True,17 ene 2014,2026-10-25,2026-12-01,,26356,8417,23637,78850,647488,s/d
+Banca Móvil BCP,Banco,Banca movil,com.bcp.bank.bcp,4.672694,784761,10.000.000+,32007089,Finanzas,Banco de Crédito del Perú,5.15.2,True,17 ene 2014,2026-10-25,2026-12-01,,26364,8416,23635,78866,647473,s/d
 Banco de Comercio BANCOM,Banco,Banca movil,pe.com.bancomercio.mobilebanking,3.02,572,100.000+,113613,Finanzas,Bancom Perú,Varies with device,True,22 jun 2017,s/d,2026-12-01,,268,5,11,16,268,s/d
 Banco de la Nación,Banco,Banca movil,pe.com.bn.app.bancodelanacion,3.1115565,60146,10.000.000+,10427960,Finanzas,Banco de la Nación,4.6.0,True,6 dic 2017,2025-10-23,2026-12-01,,23342,3364,3012,4087,26336,s/d
-Banco Falabella Perú,Banco,Banca movil,per.bf.desa,2.4780662,22615,1.000.000+,4592473,Finanzas,Banco Falabella Perú,2.86.0,True,13 mar 2017,2026-11-19,2026-12-01,,12531,1366,799,1204,6711,s/d
+Banco Falabella Perú,Banco,Banca movil,per.bf.desa,2.4780662,22616,1.000.000+,4592473,Finanzas,Banco Falabella Perú,2.86.0,True,13 mar 2017,2026-11-19,2026-12-01,,12532,1366,799,1204,6711,s/d
 Banco Pichincha Perú,Banco,Banca movil,pe.pichincha.bm,3.3963253,3933,500.000+,628019,Finanzas,Banco Pichincha,2.11.2,True,2 jul 2020,2026-11-21,2026-12-01,,1228,175,247,370,1909,s/d
 Banco Ripley Perú,Banco,Banca movil,com.ripley.banco.peru,3.4248734,17996,1.000.000+,2549646,Finanzas,Banco Ripley Perú,6.40.1,True,18 sept 2018,2026-10-15,2026-12-01,,5670,778,789,1741,9012,s/d
-BBVA Perú,Banco,Banca movil,com.bbva.nxt_peru,4.374182,572712,10.000.000+,15872834,Finanzas,BBVA,26.90.4,True,23 oct 2012,2026-11-10,2026-12-01,,58444,11335,19645,51330,431952,s/d
+BBVA Perú,Banco,Banca movil,com.bbva.nxt_peru,4.3742723,572712,10.000.000+,15872834,Finanzas,BBVA,26.90.4,True,23 oct 2012,2026-11-10,2026-12-01,,58435,11333,19643,51323,431971,s/d
 BIM,PDP S.A.,Billetera celular,com.pdp.bim,3.3820922,11431,5.000.000+,5136512,Finanzas,Pagos Digitales Peruanos S.A.,3.1.55,True,14 feb 2018,2026-10-24,2026-12-01,,3850,455,445,830,5847,s/d
 BIpay,Bitel,Billetera digital,com.bitel.bipay,2.3300247,8114,1.000.000+,3357912,Finanzas,Bitel,1.3.98,True,31 jul 2023,2026-11-29,2026-12-01,,4720,472,452,452,2012,s/d
 Bonus,Retail (Loyalty Perú),Prepago,com.bonus.bonus,1.671875,1301,100.000+,422267,Productividad,Loyalty Perú,2.1.0,True,8 ago 2024,2026-10-08,2026-12-01,,1026,50,20,30,172,s/d
@@ -41,7 +41,7 @@ Mibanco,Banco,Banca movil,com.mibanco.bancamovil,2.8389955,6990,1.000.000+,24573
 Máximo Tarjeta,Fintech (Alfin Banco),Prepago,maximo.peru.pe,3.7546012,1842,100.000+,147992,Finanzas,Máximo Pay,Varies with device,True,12 may 2020,s/d,2026-12-01,,474,11,101,158,1095,s/d
 P51,Caja Arequipa,Wallet,com.cajaarq.p51,2.3465347,199,50.000+,91418,Finanzas,Caja Arequipa,Varies with device,True,18 sept 2024,s/d,2026-12-01,,109,15,15,7,48,s/d
 Pacinet Móvil,Cooperativa,Consulta de saldos y pagos,com.pacinetmobile,4.5373135,74,10.000+,19481,Finanzas,Cooperativa de Ahorro y Crédito Pacífico,Varies with device,True,4 nov 2018,2025-09-17,2026-12-01,,6,0,2,3,61,s/d
-Prex Perú,Fintech,Prepago,air.PrexPeru,4.7473116,38002,1.000.000+,2900631,Finanzas,PREX HOLDING S.A.S.,10.76.00,True,1 jun 2021,2026-11-30,2026-12-01,,551,264,1224,4146,31810,s/d
+Prex Perú,Fintech,Prepago,air.PrexPeru,4.7473116,38005,1.000.000+,2900631,Finanzas,PREX HOLDING S.A.S.,10.76.00,True,1 jun 2021,2026-11-30,2026-12-01,,551,264,1225,4147,31813,s/d
 Qapaq,Financiera,Consulta de saldos y pagos,com.qapaq.banking,2.81,121,50.000+,72290,Finanzas,R.U.C. 20521308321,Varies with device,True,12 ago 2020,s/d,2026-12-01,,57,4,5,5,45,s/d
 Scotiabank Perú App,Banco,Banca movil,pe.com.scotiabank.blpm.android.client,2.379122,53881,5.000.000+,7948389,Finanzas,Scotiabank Perú,10.4.5,True,9 sept 2011,2026-11-17,2026-12-01,,31458,2887,2331,2049,15151,s/d
 Sip,Infinance XP (grupo Intercorp),"Billetera digital (cuentas, tarjetas, ahorros, cashback)",pe.solera.tarjetaoh,4.140035,29299,5.000.000+,5641097,Finanzas,InFinance XP,5.11.0,True,24 may 2016,2026-11-23,2026-12-01,,4670,847,1022,1921,20833,s/d
