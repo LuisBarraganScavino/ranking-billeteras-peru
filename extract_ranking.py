@@ -42,13 +42,14 @@ Modo semanal (captura para detectar patrones de comportamiento; lo corre ranking
   que desaparecen entre una semana y otra. Para otro país, ver el README.
 
 Uso:
-  python extract_ranking.py                  # usa el mes actual (UTC)
+  python extract_ranking.py                  # usa el mes actual (hora de Lima)
   python extract_ranking.py --month 2026-08   # fuerza un mes (pruebas / backfill)
   python extract_ranking.py --semanal         # captura semanal (carpeta semanal/)
 """
 import argparse
 import csv
 import datetime
+from zoneinfo import ZoneInfo
 import io
 import json
 import os
@@ -96,6 +97,14 @@ CALIDAD_FIELDS = ["nombre", "institucion", "servicio", "app_id_android",
                    "fecha_extraccion", "error"]
 
 
+# Todas las fechas del proyecto usan la hora de Lima (UTC-5, sin horario de verano), no la del servidor de GitHub (UTC).
+LIMA = ZoneInfo("America/Lima")
+
+
+def hoy_lima():
+    return datetime.datetime.now(LIMA).date()
+
+
 def load_catalog(path=CATALOG_PATH):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -115,7 +124,7 @@ def fetch_android(app_id):
         fecha_actualizacion = None
         if updated_ts:
             try:
-                fecha_actualizacion = datetime.datetime.utcfromtimestamp(updated_ts).date().isoformat()
+                fecha_actualizacion = datetime.datetime.fromtimestamp(updated_ts, LIMA).date().isoformat()
             except (OverflowError, OSError, TypeError, ValueError):
                 fecha_actualizacion = None
         return {
@@ -294,7 +303,7 @@ def descargar_icono_b64(url):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--month", default=None,
-                         help="Mes a extraer en formato YYYY-MM (default: mes actual, UTC).")
+                         help="Mes a extraer en formato YYYY-MM (default: mes actual, hora de Lima).")
     parser.add_argument("--skip-icons", action="store_true",
                          help="No descargar iconos (corre más rápido, útil para pruebas).")
     parser.add_argument("--semanal", action="store_true",
@@ -302,7 +311,7 @@ def main():
     parser.add_argument("--sin-resenas", action="store_true",
                          help="Con --semanal: no toma la muestra de reseñas (corre más rápido; útil para pruebas).")
     parser.add_argument("--fecha", default=None,
-                         help="Con --semanal: fecha de la captura YYYY-MM-DD (default: hoy, UTC). Para pruebas.")
+                         help="Con --semanal: fecha de la captura YYYY-MM-DD (default: hoy, hora de Lima). Para pruebas.")
     args = parser.parse_args()
     semanal = args.semanal
 
@@ -319,10 +328,10 @@ def main():
             sys.exit(f"--month debe tener formato YYYY-MM, recibido: {args.month}")
         month_str = args.month
     else:
-        month_str = datetime.date.today().strftime("%Y-%m")
+        month_str = hoy_lima().strftime("%Y-%m")
 
     catalog = load_catalog()
-    fecha_extraccion = args.fecha or datetime.date.today().isoformat()
+    fecha_extraccion = args.fecha or hoy_lima().isoformat()
 
     print(f"Pillow disponible (necesario para procesar iconos): {HAS_PIL}", flush=True)
     if not HAS_PIL:
