@@ -1,0 +1,67 @@
+name: Captura diaria de metadatos (prueba de 2 semanas)
+
+# Captura cada día la versión, la fecha de actualización, las novedades, el rating
+# y el histograma de cada app (Android e iOS), sin reseñas.
+# Guarda en diaria/ (no en semanal/, para no interferir con la captura semanal).
+# No alimenta ningún ranking, artículo ni dashboard.
+
+on:
+  schedule:
+    # 10:00 UTC = 05:00 hora de Lima (UTC-5, sin horario de verano).
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: captura-diaria
+  cancel-in-progress: false
+
+jobs:
+  captura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Capturar metadatos de hoy (sin reseñas)
+        run: python extract_ranking.py --semanal --sin-resenas
+
+      - name: Mover a diaria/ y actualizar historial de versiones
+        run: |
+          set -euo pipefail
+          hoy="$(TZ=America/Lima date +%Y-%m-%d)"
+          mkdir -p diaria
+          mv "semanal/datos_${hoy}.csv" "diaria/"
+          mv "semanal/datos_${hoy}_ios.csv" "diaria/"
+          python diaria_resumen.py --hoy "$hoy" --carpeta diaria --umbral-fallos 5
+
+      - name: Commit y push de la captura diaria
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add diaria/
+          git diff --cached --quiet && { echo "Sin cambios que guardar."; exit 0; }
+          git commit -m "Captura diaria de metadatos $(TZ=America/Lima date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            echo "Reintento $i…"; sleep 10
+          done
+          echo "::error::No se pudo hacer push de la captura diaria"; exit 1
+
+      - name: Verificar umbral de fallos
+        run: |
+          set -euo pipefail
+          hoy="$(TZ=America/Lima date +%Y-%m-%d)"
+          python diaria_resumen.py --hoy "$hoy" --carpeta diaria --umbral-fallos 5 --verificar
