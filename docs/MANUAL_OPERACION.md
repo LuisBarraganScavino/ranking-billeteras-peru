@@ -22,7 +22,7 @@ Este manual describe qué procesos corren, cuándo, dónde están y qué debe re
 ## 2. Ubicación de todo
 
 - **Datos y extractor:** repositorio `LuisBarraganScavino/ranking-billeteras-peru` (público). Archivos clave: `extract_ranking.py`, `catalogo_billeteras_peru.csv`, `requirements.txt`, carpetas `semanal/` y `diaria/`.
-- **Workflows:** pestaña *Actions* del repositorio anterior, carpeta `.github/workflows/`.
+- **Workflows:** pestaña *Actions* del repositorio de datos, en la carpeta `.github/workflows/`.
 - **Sitio:** repositorio `LuisBarraganScavino/FinPodium-Web` (privado), publicado en finpodium.com (Railway), con base de datos en Supabase. La documentación operativa del sitio está en `docs/MANUAL_OPERACION.md` de ese repositorio.
 - **Proyecto de Claude:** "FinPodium", con las instrucciones del ranking, el manual de marca y los borradores mensuales.
 - **Redes:** LinkedIn de FinPodium, X @FinPodium y Canal de WhatsApp.
