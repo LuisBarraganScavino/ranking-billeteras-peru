@@ -4,12 +4,18 @@ name: Captura diaria de metadatos (prueba de 2 semanas)
 # y el histograma de cada app (Android e iOS), sin reseñas.
 # Guarda en diaria/ (no en semanal/, para no interferir con la captura semanal).
 # No alimenta ningún ranking, artículo ni dashboard.
+#
+# Horario: 05:00 hora de Lima. Lo lanza el CRON externo del proyecto (ver
+# docs/MANUAL_OPERACION.md), no el programador de GitHub, que no es confiable en horario.
 
 on:
-  schedule:
-    # 10:00 UTC = 05:00 hora de Lima (UTC-5, sin horario de verano).
-    - cron: "0 10 * * *"
   workflow_dispatch:
+    inputs:
+      sobrescribir:
+        description: "Marca esta casilla solo para volver a capturar un día que ya tiene archivo."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -27,17 +33,34 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
       - name: Instalar dependencias
+        if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt
 
+      - name: Verificar si ya existe la captura de hoy
+        id: gate
+        env:
+          SOBRESCRIBIR: ${{ github.event.inputs.sobrescribir }}
+        run: |
+          hoy="$(TZ=America/Lima date +%Y-%m-%d)"
+          if [ -f "diaria/datos_${hoy}.csv" ] && [ "$SOBRESCRIBIR" != "true" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Ya existe la captura de ${hoy}. No se vuelve a capturar."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Capturar metadatos de hoy (sin reseñas)
+        if: steps.gate.outputs.run == 'true'
         run: python extract_ranking.py --semanal --sin-resenas
 
       - name: Mover a diaria/ y actualizar historial de versiones
+        if: steps.gate.outputs.run == 'true'
         run: |
           set -euo pipefail
           hoy="$(TZ=America/Lima date +%Y-%m-%d)"
@@ -47,6 +70,7 @@ jobs:
           python diaria_resumen.py --hoy "$hoy" --carpeta diaria --umbral-fallos 5
 
       - name: Commit y push de la captura diaria
+        if: steps.gate.outputs.run == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -61,6 +85,7 @@ jobs:
           echo "::error::No se pudo hacer push de la captura diaria"; exit 1
 
       - name: Verificar umbral de fallos
+        if: steps.gate.outputs.run == 'true'
         run: |
           set -euo pipefail
           hoy="$(TZ=America/Lima date +%Y-%m-%d)"
