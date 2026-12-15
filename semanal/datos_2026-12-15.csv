@@ -1,0 +1,54 @@
+nombre,institucion,servicio,app_id_android,rating,num_resenas,instalaciones,instalaciones_reales,categoria,desarrollador,version,es_gratis,fecha_lanzamiento,fecha_actualizacion,fecha_extraccion,error,hist_1,hist_2,hist_3,hist_4,hist_5,novedades
+Alfin Banco,Intercorp,Prepago,com.alfinbanco.appclientes,2.57,295,100.000+,218174,Finanzas,Alfin Banco,2.9.11,True,31 ene 2022,2026-10-15,2026-12-15,,155,14,20,5,97,s/d
+BanBif App,Banco,Banca movil,pe.com.banbif.pnappmobile,4.7402134,5032,100.000+,270089,Finanzas,Banco Interamericano de Finanzas,1.0.22,True,10 oct 2025,2026-12-04,2026-12-15,,160,17,115,376,4360,s/d
+Banca Movil Banca GNB,Banco,Banca movil,com.bm_gnb_pe,3.46,519,100.000+,102736,Finanzas,Banco GNB - Perú,1.8.31,True,28 sept 2018,2026-10-16,2026-12-15,,155,30,25,30,274,s/d
+Banca Móvil BCP,Banco,Banca movil,com.bcp.bank.bcp,4.6615453,789193,10.000.000+,32196048,Finanzas,Banco de Crédito del Perú,5.15.2,True,17 ene 2014,2026-10-25,2026-12-15,,28700,8513,23808,79142,649025,s/d
+Banco de Comercio BANCOM,Banco,Banca movil,pe.com.bancomercio.mobilebanking,3.02,572,100.000+,114304,Finanzas,Bancom Perú,Varies with device,True,22 jun 2017,s/d,2026-12-15,,268,5,11,16,268,s/d
+Banco de la Nación,Banco,Banca movil,pe.com.bn.app.bancodelanacion,3.1164339,60189,10.000.000+,10461428,Finanzas,Banco de la Nación,4.6.0,True,6 dic 2017,2025-10-23,2026-12-15,,23286,3323,3062,4124,26390,s/d
+Banco Falabella Perú,Banco,Banca movil,per.bf.desa,2.5055828,22667,1.000.000+,4619517,Finanzas,Banco Falabella Perú,2.88.0,True,13 mar 2017,2026-12-07,2026-12-15,,12420,1345,789,1234,6873,s/d
+Banco Pichincha Perú,Banco,Banca movil,pe.pichincha.bm,3.3714285,3937,500.000+,630544,Finanzas,Banco Pichincha,2.11.2,True,2 jul 2020,2026-11-21,2026-12-15,,1257,173,245,367,1891,s/d
+Banco Ripley Perú,Banco,Banca movil,com.ripley.banco.peru,3.4235759,18013,1.000.000+,2560434,Finanzas,Banco Ripley Perú,6.40.1,True,18 sept 2018,2026-10-15,2026-12-15,,5648,802,812,1767,8980,s/d
+BBVA Perú,Banco,Banca movil,com.bbva.nxt_peru,4.5325565,577185,10.000.000+,15973508,Finanzas,BBVA,26.100.7,True,23 oct 2012,2026-12-03,2026-12-15,,38769,8302,18351,53105,458653,s/d
+BIM,PDP S.A.,Billetera celular,com.pdp.bim,3.4133685,11507,5.000.000+,5180173,Finanzas,Pagos Digitales Peruanos S.A.,3.1.61,True,14 feb 2018,2026-12-02,2026-12-15,,3753,465,454,931,5900,s/d
+BIpay,Bitel,Billetera digital,com.bitel.bipay,2.2920792,8186,1.000.000+,3404515,Finanzas,Bitel,1.3.99,True,31 jul 2023,2026-12-05,2026-12-15,,4862,475,454,374,2015,s/d
+Bonus,Retail (Loyalty Perú),Prepago,com.bonus.bonus,1.6899225,1315,100.000+,429536,Productividad,Loyalty Perú,2.1.0,True,8 ago 2024,2026-10-07,2026-12-15,,1038,40,20,30,182,s/d
+Caja Arequipa,Caja Municipal,Consulta de saldos y pagos,com.cmac.cajamovilaqp,4.7822523,27785,1.000.000+,1625154,Finanzas,Caja Arequipa,4.57.1,True,4 nov 2016,2026-11-18,2026-12-15,,1098,237,267,405,25774,s/d
+Caja Cusco - Wayki App,Caja Municipal,Consulta de saldos y pagos,com.pe.cajacusco.movil,3.338384,1993,1.000.000+,1089344,Finanzas,CAJA CUSCO S.A,2.12.0,True,27 dic 2019,2026-12-12,2026-12-15,,663,120,49,191,966,s/d
+Caja Huancayo App,Caja Municipal,Consulta de saldos y pagos,com.cajahuancayo.cajahuancayo.appcajahuancayo,3.2235825,15678,1.000.000+,1810544,Finanzas,Caja Huancayo,2.0.8,True,1 ago 2018,2026-10-01,2026-12-15,,5909,747,545,877,7596,s/d
+Caja Ica App,Caja Municipal,Consulta de saldos y pagos,com.cmacica.prd,3.14,799,100.000+,260238,Finanzas,Caja Municipal Ica,3.29,True,18 jul 2020,2026-11-21,2026-12-15,,294,31,79,47,343,s/d
+Caja Piura App,Caja Municipal,Consulta de saldos y pagos,pe.cajapiura.bancamovil,4.313167,5643,1.000.000+,1221238,Finanzas,Caja Piura,1.17.0.3,True,31 dic 2019,2026-11-11,2026-12-15,,782,80,110,280,4386,s/d
+Caja Tacna App,Caja Municipal,Consulta de saldos y pagos,com.cajatacna.droid,3.49,204,50.000+,75050,Finanzas,CMAC TACNA S.A.,1.10.0,True,5 jul 2017,2026-11-12,2026-12-15,,58,14,4,20,106,s/d
+Caja Trujillo,Caja Municipal,Consulta de saldos y pagos,com.appcajatrujillo,2.3383458,1348,500.000+,537517,Finanzas,Caja Trujillo development team,1.12.81,True,19 nov 2019,2026-12-13,2026-12-15,,820,60,30,60,374,s/d
+Banco Compartamos,Banco,Consulta de saldos y pagos,pe.com.compartamos.bancamovil,3.2038217,3307,1.000.000+,1855839,Finanzas,Compartamos Banco,3.2.3,True,18 abr 2018,2026-11-11,2026-12-15,,1220,125,210,252,1495,s/d
+Coopac Abaco,Cooperativa,Consulta de saldos y pagos,com.abaco.movil,4.5,53,5.000+,8269,Finanzas,Cooperativa de Ahorro y Crédito Abaco,1.6.1,True,25 nov 2017,2026-03-27,2026-12-15,,5,0,1,3,42,s/d
+Coopac San Cristobal de Huamanga,Cooperativa,Consulta de saldos y pagos,org.cacsch.saldomatico,3.4387755,99,10.000+,35627,Finanzas,CAC San Cristóbal de Huamanga,Varies with device,True,16 mar 2018,s/d,2026-12-15,,29,4,9,7,49,s/d
+Coopac San Isidro,Cooperativa,Consulta de saldos y pagos,pe.coopac.huaral.app_banking,4.185185,29,5.000+,6083,Finanzas,Cooperativa San Isidro,Varies with device,True,1 sept 2020,s/d,2026-12-15,,4,0,1,4,19,s/d
+Coopac San Miguel,Cooperativa,Consulta de saldos y pagos,pe.com.bankingly.Pe_SanMiguel,s/d,s/d,1.000+,1025,Finanzas,Coopac San Miguel,Varies with device,True,20 jul 2025,s/d,2026-12-15,,s/d,s/d,s/d,s/d,s/d,s/d
+Coopac Santa Maria Movil,Cooperativa,Consulta de saldos y pagos,pe.com.coopsantamariaenlinea.coopemovilsmm,4.72,151,10.000+,24769,Finanzas,Cooperativa Ahorro y Credito Santa María Magdalena,3.0.9,True,5 feb 2016,2025-08-25,2026-12-15,,9,0,3,0,138,s/d
+Santander Consumer Perú,"Financiera (Grupo Santander, ex CrediScotia)",Consulta de saldos y pagos,pe.com.scotiabank.blpm.android.client.csf,2.5728154,1068,1.000.000+,1029862,Finanzas,Santander Consumer Bank Peru,3.2.0,True,16 dic 2020,2026-08-05,2026-12-15,,579,61,30,19,373,s/d
+Cuenta DNI Perú (Banco de la Nación),Banco de la Nación,Consulta de saldos,com.bnp.banking,3,45,10.000+,38842,Finanzas,Banco de la Nación,4.0.7,True,30 nov 2022,2026-06-11,2026-12-15,,18,2,4,4,17,s/d
+Diners Club Perú,Tarjeta de Crédito,App tarjeta de crédito,pe.solera.diners,4.747246,15647,500.000+,520403,Finanzas,Diners Club Perú S.A.,8.8.4,True,17 nov 2017,2026-11-30,2026-12-15,,557,70,252,1003,13760,s/d
+Financiera Confianza,Financiera,Consulta de saldos y pagos,pe.confianza.cliente,2.94,355,100.000+,458031,Finanzas,Financiera Confianza,2.6.2,True,29 abr 2024,2026-11-13,2026-12-15,,159,10,14,31,138,s/d
+Efectibank,Financiera,Billetera Digital,com.efectivadigital.appclientes,1.9457364,1267,500.000+,812962,Finanzas,Banco Efectiva S.A.,2.0.8,True,18 mar 2022,2026-12-04,2026-12-15,,903,38,38,58,225,s/d
+Global66,Fintech chilena (Global 81),Multi-moneda,com.global66.cards,4.697013,94401,1.000.000+,3529679,Finanzas,Global66,5.32.0,True,10 feb 2020,2026-12-09,2026-12-15,,4295,526,1607,6577,81366,s/d
+Inspira te Ilumina,Educación financiera (Sof.ia),App educativa,com.sofia.inspira,4.5308642,81,100.000+,106633,Educación,SofiaTech,3.1.10,True,19 dic 2022,2026-03-02,2026-12-15,,4,2,3,10,62,s/d
+Interbank App,Banco,Banca movil,pe.com.interbank.mobilebanking,4.447689,277681,10.000.000+,14111621,Finanzas,Banco Internacional del Peru,23.9,True,7 jun 2011,2026-12-11,2026-12-15,,24896,4544,8045,24050,216141,s/d
+io,Banco (marca digital BCP),Banca movil,pe.io,4.7512436,7993,500.000+,760348,Finanzas,Banco de Credito del Peru,3.8.51,True,23 abr 2023,2026-12-11,2026-12-15,,257,89,79,526,7038,s/d
+Jet Cash,EEDE Jet Perú,Remesas de dinero,com.mobilcash.jetperuandroid,3.4,96,10.000+,26120,Finanzas,MobilCash LC,3.7,True,21 jun 2018,2026-01-21,2026-12-15,,33,2,2,2,53,s/d
+Kontigo,EEDE Gmoney,Prepago,pe.com.kontigo.neobank,3.0350878,58,10.000+,13112,Finanzas,GMoney S.A,3.6.3,True,27 may 2021,2024-04-25,2026-12-15,,24,3,3,1,26,s/d
+Ligo,EEDE TPP (Tarjetas Peruanas Prepago),Prepago,pe.com.tarjetasperuanasprepago.tppapp,3.5724258,6053,1.000.000+,1249239,Finanzas,EEDE Tarjetas Peruanas Prepago,5.7.0,True,3 oct 2019,2026-10-27,2026-12-15,,1710,274,274,422,3368,s/d
+Mibanco,Banco,Banca movil,com.mibanco.bancamovil,2.8384728,7014,1.000.000+,2478285,Finanzas,Mibanco Móvil Perú,4.15.1,True,8 mar 2019,2026-11-27,2026-12-15,,3326,287,308,370,2718,s/d
+Máximo Tarjeta,Fintech (Alfin Banco),Prepago,maximo.peru.pe,3.7914112,1845,100.000+,148215,Finanzas,Máximo Pay,Varies with device,True,12 may 2020,s/d,2026-12-15,,464,11,90,158,1120,s/d
+P51,Caja Arequipa,Wallet,com.cajaarq.p51,2.2673268,201,50.000+,91749,Finanzas,Caja Arequipa,Varies with device,True,18 sept 2024,s/d,2026-12-15,,115,15,15,7,45,s/d
+Pacinet Móvil,Cooperativa,Consulta de saldos y pagos,com.pacinetmobile,4.5373135,74,10.000+,19517,Finanzas,Cooperativa de Ahorro y Crédito Pacífico,Varies with device,True,4 nov 2018,2025-09-17,2026-12-15,,6,0,2,3,61,s/d
+Prex Perú,Fintech,Prepago,air.PrexPeru,4.7242384,39047,1.000.000+,2915714,Finanzas,PREX HOLDING S.A.S.,10.78.00,True,1 jun 2021,2026-12-14,2026-12-15,,713,268,1447,4208,32406,s/d
+Qapaq,Financiera,Consulta de saldos y pagos,com.qapaq.banking,2.81,122,50.000+,73532,Finanzas,R.U.C. 20521308321,Varies with device,True,12 ago 2020,s/d,2026-12-15,,57,4,6,6,45,s/d
+Scotiabank Perú App,Banco,Banca movil,pe.com.scotiabank.blpm.android.client,2.3794427,53952,5.000.000+,7975457,Finanzas,Scotiabank Perú,10.5.1,True,9 sept 2011,2026-11-17,2026-12-15,,31507,2886,2309,2069,15176,s/d
+Sip,Infinance XP (grupo Intercorp),"Billetera digital (cuentas, tarjetas, ahorros, cashback)",pe.solera.tarjetaoh,4.0893736,29646,5.000.000+,5810617,Finanzas,InFinance XP,5.11.0,True,24 may 2016,2026-11-23,2026-12-15,,5038,833,1147,2043,20580,s/d
+Tarjeta W,Grupo Wong,Pagos QR y Transferencias,pe.com.tarjetaw.android.client.prod,2.73,296,500.000+,536615,Finanzas,Centro Comercial Plaza Norte,1.16.1,True,31 jul 2023,2026-10-27,2026-12-15,,150,5,17,14,106,s/d
+Tulkit,Fintech,Consulta de saldos y pagos,com.tulkitpay.crypto,3.21,186,100.000+,105644,Finanzas,Tulkit Pay S.A.C.,2.0.15,True,25 mar 2024,2026-10-20,2026-12-15,,60,21,5,8,86,s/d
+Yape,BCP,Pagos por celular P2P,com.bcp.innovacxion.yapeapp,4.2565637,788282,50.000.000+,51073218,Finanzas,Banco de Credito del Peru,3.72.1,True,5 sept 2016,2026-12-11,2026-12-15,,88047,25294,40043,77875,557019,s/d
+Panda,GMoney S.A.,Billetera digital multimoneda,pe.com.panda.neobank,2.85,116,10.000+,45675,Finanzas,GMoney S.A,1.19.0,True,20 jul 2023,2026-11-21,2026-12-15,,55,2,5,8,44,s/d
+Lemon: Billetera Virtual,Lemon Cash Inc.,Cripto-billetera,com.applemoncash,3.5633304,46170,5.000.000+,7782065,Finanzas,Lemon Cash Inc,3.0.25,True,5 may 2023,2026-12-09,2026-12-15,,12470,2330,2821,3800,24739,s/d
+Coopac Norandino WalletOn,Coopac Norandino / FENACREP,Billetera digital cooperativa,com.wdt.banking.norandino,3.5833333,25,10.000+,12474,Finanzas,Coopac Norandino Ltda,3.1.6,True,10 abr 2021,2026-11-24,2026-12-15,,6,2,1,2,13,s/d
+Takenos,Takenos (fintech argentina),Cuenta multimoneda para freelancers,com.takenos,4.6534653,5376,1.000.000+,1421406,Finanzas,Takenos,4.31.1,True,25 jul 2024,2026-12-12,2026-12-15,,313,0,150,259,4625,s/d
